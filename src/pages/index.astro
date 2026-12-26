@@ -60,6 +60,68 @@ const destinatariosIndirectos = [
     'Familias e persoas coidadoras.',
     'Entidades sociais, centros clínicos e administracións públicas.'
 ];
+
+const cifrasSocios = [
+    { cifra: '80', etiqueta: 'socias e socios' },
+    { cifra: '5', etiqueta: 'profesións' },
+    { cifra: '4', etiqueta: 'provincias' },
+    { cifra: '85 %', etiqueta: 'menores de 40 anos' }
+];
+
+// Orange dots of logo-agane.jpg, in image pixels: four for the left column, then four for the right, top to bottom
+const puntosLogo = [
+    [331, 656],
+    [490, 838],
+    [499, 990],
+    [383, 1087],
+    [672, 544],
+    [804, 699],
+    [702, 1017],
+    [604, 1181]
+];
+
+const vantaxesSocios = [
+    {
+        icona: '🧠',
+        titulo: 'Un lugar común',
+        texto: 'Conecta con profesionais que traballan coma ti con persoas con afectación neurolóxica en toda Galicia.'
+    },
+    {
+        icona: '🤝',
+        titulo: 'Mirada interdisciplinar',
+        texto: 'Fisioterapia, logopedia, terapia ocupacional, psicoloxía e medicina no mesmo espazo, porque ningunha profesión pode tratar soa o dano neurolóxico.'
+    },
+    {
+        icona: '🎟️',
+        titulo: 'Xornadas NeuroConecta incluídas',
+        texto: 'A cota inclúe a inscrición nas Xornadas anuais de AGANE. As III Xornadas celebraranse no outono de 2027 en Santiago de Compostela.'
+    },
+    {
+        icona: '📚',
+        titulo: 'Formación todo o ano',
+        texto: 'Seminario presencial de comunicación e seminarios online de debate exclusivos para socios, con resumo posterior de cada sesión.'
+    },
+    {
+        icona: '💬',
+        titulo: 'Comunidade de socios',
+        texto: 'Grupo de WhatsApp con canles de avisos, emprego e formación para estar ao día e en contacto.'
+    },
+    {
+        icona: '🗳️',
+        titulo: 'Ti decides',
+        texto: 'Na Xunta Xeral votas as contas, o orzamento e a cota. A Xunta Directiva propón; as socias e os socios deciden.'
+    },
+    {
+        icona: '🚀',
+        titulo: 'Lidera proxectos',
+        texto: 'Propón e dirixe grupos de traballo sobre os temas que che importan, co apoio da Xunta Directiva.'
+    },
+    {
+        icona: '🏛️',
+        titulo: 'Ponte coas institucións',
+        texto: 'Colaboramos coa Facultade de Fisioterapia da Universidade da Coruña e cos colexios profesionais de Galicia.'
+    }
+];
 ---
 
 <Layout title="AGANE — Asociación Galega de Neurorrehabilitación">
@@ -164,7 +226,7 @@ const destinatariosIndirectos = [
     </section>
 
     <!-- A quen nos diriximos -->
-    <section class="wash scroll-mt-16">
+    <section id="a-quen" class="wash scroll-mt-16">
         <div class="py-16 container-xl sm:py-24">
             <span class="eyebrow">05 — A quen nos diriximos</span>
             <h2 class="mb-8">A quen nos diriximos</h2>
@@ -352,7 +414,7 @@ const destinatariosIndirectos = [
     </section>
 
     <!-- Perfil dos asociados -->
-    <section class="wash scroll-mt-16">
+    <section id="perfil" class="wash scroll-mt-16">
         <div class="py-16 container-xl sm:py-24">
             <span class="eyebrow">09 — Perfil dos asociados</span>
             <h2 class="mb-6">Perfil dos asociados</h2>
@@ -362,11 +424,57 @@ const destinatariosIndirectos = [
         </div>
     </section>
 
+    <!-- Por que asociarse -->
+    <section id="faite-socio" class="bg-paper scroll-mt-16">
+        <div class="py-16 container-xl sm:py-24">
+            <span class="eyebrow">10 — Por que asociarte</span>
+            <h2 class="mb-6">Por que unirte a AGANE?</h2>
+            <p class="max-w-3xl mb-10 text-iron">
+                Somos a casa común das e dos profesionais da neurorrehabilitación en Galicia. Aprendemos, compartimos e decidimos xuntos.
+            </p>
+
+            <dl class="relative grid grid-cols-2 gap-y-8 mb-12 text-center sm:grid-cols-4">
+                <div aria-hidden="true" class="absolute hidden h-0.5 bg-dark left-[12.5%] right-[12.5%] top-12 sm:block"></div>
+                {
+                    cifrasSocios.map(({ cifra, etiqueta }, i) => (
+                        <div class="relative flex flex-col-reverse items-center justify-end gap-3">
+                            <dt class="text-sm font-semibold text-dark">{etiqueta}</dt>
+                            <dd style="border-radius: 50% !important" class:list={['flex items-center justify-center w-24 h-24 text-3xl font-bold text-white rounded-full ring-8 ring-paper', i % 2 ? 'bg-dark' : 'bg-accent']}>{cifra}</dd>
+                        </div>
+                    ))
+                }
+            </dl>
+
+            <div id="rede-socios" class="relative grid gap-4 sm:grid-flow-col sm:grid-cols-[1fr_minmax(0,200px)_1fr] sm:grid-rows-4 sm:gap-x-6 lg:grid-cols-[1fr_minmax(0,360px)_1fr] lg:gap-6 lg:gap-x-12">
+                <svg viewBox="130 430 900 800" role="img" aria-label="Logo de AGANE" class="w-full max-w-xs mx-auto sm:col-start-2 sm:row-start-1 sm:row-span-4 sm:self-center sm:max-w-none">
+                    {/* The clip and the patch hide the lettering of the logo */}
+                    <clipPath id="sen-letras">
+                        <path d="M120 1260V720L165 690L200 615L260 545L340 488L430 447H540L600 480L700 500L860 555L935 620L965 690L1060 720V1260Z" />
+                    </clipPath>
+                    <image href="/images/logo-agane.jpg" width="1135" height="1600" clip-path="url(#sen-letras)" />
+                    <rect x="757" y="932" width="230" height="72" fill="#e6e6e6" />
+                    {puntosLogo.map(([x, y]) => <circle data-punto cx={x} cy={y} r="24" class="fill-accent" />)}
+                </svg>
+                {
+                    vantaxesSocios.map((vantaxe, i) => (
+                        <div data-vantaxe class:list={['min-w-0 self-center', i < 4 && 'sm:text-right']}>
+                            <h3 class="pb-2 mb-2 text-base break-words border-b-2 lg:text-lg text-dark border-accent hyphens-auto sm:border-transparent">
+                                <span aria-hidden="true">{vantaxe.icona}</span> {vantaxe.titulo}
+                            </h3>
+                            <p class="text-xs lg:text-sm text-iron">{vantaxe.texto}</p>
+                        </div>
+                    ))
+                }
+                <svg id="rede-linas" aria-hidden="true" class="absolute inset-0 hidden w-full h-full pointer-events-none sm:block"></svg>
+            </div>
+        </div>
+    </section>
+
     <!-- Faite socio -->
-    <section id="faite-socio" class="dark-band scroll-mt-16">
+    <section class="dark-band">
         <div class="py-16 text-center container-xl sm:py-24">
-            <span class="eyebrow on-dark">10 — Faite socio</span>
-            <h2 class="mb-6 text-white">Faite socio ou socia de AGANE</h2>
+            <h2 class="mb-4 text-white">Faite socio ou socia de AGANE</h2>
+            <p class="mb-6 text-lg font-semibold text-white">40 € ao ano, coas Xornadas NeuroConecta incluídas</p>
             <p class="max-w-xl mx-auto mb-10 text-white/85">
                 Se traballas no eido sociosanitario en Galicia e queres formar parte deste espazo de debate, formación e divulgación, podes solicitar a túa incorporación a través do noso formulario.
             </p>
@@ -387,10 +495,47 @@ const destinatariosIndirectos = [
             <span class="eyebrow on-accent">11 — Contacto</span>
             <h2 class="mb-6">Contacto</h2>
             <p class="max-w-2xl mb-8 text-ink/80">¿Traballas no eido sociosanitario en Galicia e queres formar parte de AGANE? Escríbenos ou síguenos nas redes.</p>
-            <div class="flex flex-wrap gap-4">
-                <a href="mailto:info.agane@gmail.com" class="btn btn-dark">info.agane@gmail.com</a>
-                <a href="https://www.instagram.com/agane.gal/" target="_blank" rel="noopener noreferrer" class="btn btn-dark">@agane.gal</a>
+            <div class="flex flex-wrap gap-8">
+                <div>
+                    <p class="flex items-center gap-2 mb-2 font-bold text-ink">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" /><path d="m3 6 9 7 9-7" /></svg>
+                        Correo electrónico
+                    </p>
+                    <a href="mailto:info.agane@gmail.com" class="btn btn-dark">info.agane@gmail.com</a>
+                </div>
+                <div>
+                    <p class="flex items-center gap-2 mb-2 font-bold text-ink">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" stroke-linecap="round" /></svg>
+                        Instagram
+                    </p>
+                    <a href="https://www.instagram.com/agane.gal/" target="_blank" rel="noopener noreferrer" class="btn btn-dark">@agane.gal</a>
+                </div>
             </div>
         </div>
     </section>
 </Layout>
+
+<script>
+    const rede = document.getElementById('rede-socios')!;
+    const svg = document.getElementById('rede-linas')!;
+
+    function debuxar() {
+        const base = rede.getBoundingClientRect();
+        const puntos = rede.querySelectorAll('[data-punto]');
+        svg.innerHTML = Array.from(rede.querySelectorAll('[data-vantaxe]'), (tarxeta, i) => {
+            const p = puntos[i].getBoundingClientRect();
+            const t = tarxeta.getBoundingClientRect();
+            const titulo = tarxeta.querySelector('h3')!.getBoundingClientRect();
+            const x1 = p.left + p.width / 2 - base.left;
+            const y1 = p.top + p.height / 2 - base.top;
+            // Each line curves to the inner edge of its text and carries on under the title
+            const dentro = (i < 4 ? t.right : t.left) - base.left;
+            const fora = (i < 4 ? t.left : t.right) - base.left;
+            const y2 = titulo.bottom - base.top - 1;
+            const medio = (x1 + dentro) / 2;
+            return `<path d="M${x1} ${y1} C${medio} ${y1} ${medio} ${y2} ${dentro} ${y2} H${fora}" fill="none" stroke="#f66723" stroke-width="2.5" stroke-linecap="round" />`;
+        }).join('');
+    }
+
+    new ResizeObserver(debuxar).observe(rede);
+</script>
