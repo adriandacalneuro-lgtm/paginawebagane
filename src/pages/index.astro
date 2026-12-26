@@ -3,10 +3,14 @@ import Layout from '../layouts/Layout.astro';
 import CentrosMap from '../components/CentrosMap.astro';
 import { centros, provincias } from '../data/centros';
 
-const centrosPorProvincia = provincias.map((provincia) => ({
-    provincia,
-    centros: centros.filter((c) => c.provincia === provincia).sort((a, b) => a.nome.localeCompare(b.nome))
-}));
+const centrosPorProvincia = provincias.map((provincia) => {
+    const daProvincia = centros.filter((c) => c.provincia === provincia).sort((a, b) => a.nome.localeCompare(b.nome));
+    const concellos = [...new Set(daProvincia.map((c) => c.concello))].sort((a, b) => a.localeCompare(b));
+    return {
+        provincia,
+        concellos: concellos.map((concello) => ({ concello, centros: daProvincia.filter((c) => c.concello === concello) }))
+    };
+});
 
 const valores = [
     {
@@ -363,14 +367,18 @@ const vantaxesSocios = [
 
             <CentrosMap />
 
-            <div class="grid min-w-0 gap-8 pt-10 mt-10 border-t border-smoke sm:grid-cols-2">
+            <div class="pt-10 mt-10 space-y-12 border-t border-smoke">
                 {
-                    centrosPorProvincia.map(({ provincia, centros: lista }) => (
-                        <div class="min-w-0">
-                            <p class="mb-4 label text-accent">{provincia}</p>
-                            <ul class="space-y-3">
-                                {lista.map((centro) => (
-                                    <li class="flex min-w-0 gap-3 p-4 bg-paper border border-dashed border-smoke">
+                    centrosPorProvincia.map(({ provincia, concellos }) => (
+                        <div>
+                            <h3 class="pb-2 mb-6 text-2xl border-b-2 border-accent">{provincia}</h3>
+                            <div class="space-y-8">
+                                {concellos.map(({ concello, centros: lista }) => (
+                                    <div>
+                                        <h4 class="mb-4 label text-accent">{concello}</h4>
+                                        <ul class="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+                                            {lista.map((centro) => (
+                                                <li class="flex min-w-0 gap-3">
                                         {centro.logo ? (
                                             <img src={centro.logo} alt={`Logo de ${centro.nome}`} class="object-contain flex-shrink-0 w-10 h-10" />
                                         ) : centro.tipo === 'publico' ? (
@@ -404,8 +412,11 @@ const vantaxesSocios = [
                                             )}
                                         </div>
                                     </li>
+                                            ))}
+                                        </ul>
+                                    </div>
                                 ))}
-                            </ul>
+                            </div>
                         </div>
                     ))
                 }
